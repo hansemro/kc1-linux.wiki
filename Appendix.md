@@ -66,13 +66,13 @@ idme | boot mode
 --- | ---
 4000 | standard boot
 4002 | recovery
-4003| usb boot (state persists after reboot)
+4003| usb boot (state persists after reboot; exit by powering down)
 5000 | fastboot
 
 ## Change boot mode from fastboot
 
 ```
-$ fastboot oem idme bootmode {4000/4002/4003/5000}
+$ fastboot oem idme bootmode <4000|4002|4003|5000>
 ```
 
 When the kindle is in usb boot mode, fastboot becomes active only for a short bit after startup. So run the fastboot command before powering the kindle on.
@@ -81,5 +81,5 @@ When the kindle is in usb boot mode, fastboot becomes active only for a short bi
 
 ```
 $ adb shell
-# idme bootmode {4000/4002/4003/5000}
+# idme bootmode <4000|4002|4003|5000>
 ```
