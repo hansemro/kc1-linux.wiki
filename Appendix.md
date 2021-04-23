@@ -17,16 +17,20 @@ Note that the tablet periodically enters and leaves usbboot mode.
 This method involves shorting the pin circled in red to ground as the tablet powers on. This method is the viable method if the tablet is bricked (i.e. when the tablet cannot enter u-boot).
 
 ### U-Boot Method 1: Fastboot command (2014 version only?)
+
 Put the tablet in fastboot mode, then run:
+```
 $ fastboot oem idme bootmode 4003
+```
 
 If there were no issues, then the tablet should be identifiable with lsusb.
 
 ### U-Boot Method 2: On Screen Interface (2014 version only)
+
 Power on the tablet and use the power button to navigate the menu. Short press to go down and long press to enter.
-
+```
 ADVANCED->TRIGGER USBBOOT MODE->[CONFIRM] RESTART
-
+```
 ### U-Boot Method 3: Serial Console (2014 version only)
 If you have access to the serial console, then you can enter the u-boot console by pressing ESC in a brief period when the tablet boots into u-boot. The tablet enters the console when the prompt becomes accessible (shown with U-Boot# ).
 To enter usbboot mode, run `kc1_usbboot`.
