@@ -8,7 +8,7 @@
 Source | Status | Additional Comments
 -- | -- | --
 [CodeSourcery](https://sourcery.mentor.com/sgpp/lite/arm/portal/subscription3053) | - | Contains links to other versions. A license may be needed for some.
-[CodeSourcery arm 2010q1-188](https://sourcery.mentor.com/sgpp/lite/arm/portal/package6493/public/arm-none-eabi/arm-2010q1-188-arm-none-eabi-i686-pc-linux-gnu.tar.bz2) | good for building 3.x kernel | Safe option
+[CodeSourcery arm 2010q1-188](https://sourcery.mentor.com/sgpp/lite/arm/portal/package6493/public/arm-none-eabi/arm-2010q1-188-arm-none-eabi-i686-pc-linux-gnu.tar.bz2) | good for building 3.x kernel | Safe option for old kernels
 [CodeSourcery arm 2009 and 2010q1-202](https://osdn.net/projects/sfnet_iadfilehost/) | untested |  
 [Linaro ARM EABI GCC 4.9-2016.02](https://releases.linaro.org/components/toolchain/binaries/4.9-2016.02/arm-eabi/) | good for u-boot 2014 |
 [Linaro ARM GLIBC GCC 5.1-2015.08 Linux HardFloat](https://releases.linaro.org/components/toolchain/binaries/5.1-2015.08/arm-linux-gnueabihf/) | good for 3.0.72 |  
