@@ -4,6 +4,8 @@
 
 3.0.72: `git clone https://github.com/hansemro/kernel_omap_otter-common/ -b cm-11.0`
 
+3.0.31: `git clone https://github.com/hansemro/kernel_omap_otter-common/ -b linux_native`
+
 ### Toolchain Matrix (for older kernels and U-Boot)
 Source | Status | Additional Comments
 -- | -- | --
