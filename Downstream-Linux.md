@@ -1,5 +1,8 @@
 # Downstream Linux
 
+3.4.48: `git clone https://github.com/hansemro/kernel_omap_otter-common/ -b p-android-omap-3.4`
+3.0.72: `git clone https://github.com/hansemro/kernel_omap_otter-common/ -b cm-11.0`
+
 ### Toolchain Matrix (for older kernels and U-Boot)
 Source | Status | Additional Comments
 -- | -- | --
