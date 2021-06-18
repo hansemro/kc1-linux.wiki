@@ -6,7 +6,7 @@
 
 3.0.31: `git clone https://github.com/hansemro/kernel_omap_otter-common/ -b linux_native`
 
-### Toolchain Matrix (for older kernels and U-Boot)
+## Toolchain Matrix (for older kernels and U-Boot)
 Source | Status | Additional Comments
 -- | -- | --
 [CodeSourcery](https://sourcery.mentor.com/sgpp/lite/arm/portal/subscription3053) | - | Contains links to other versions. A license may be needed for some.
@@ -22,32 +22,38 @@ Source | Status | Additional Comments
 [Bootlin ARM HF GLIBC GCC 6.3](https://toolchains.bootlin.com/downloads/releases/toolchains/armv7-eabihf/tarballs/armv7-eabihf--glibc--stable-2018.02-2.tar.bz2) | good for 3.4.48, bad for 3.0.72 |  
 [Google ARM EABI GCC 4.8](https://android.googlesource.com/platform/prebuilts/gcc/linux-x86/arm/arm-eabi-4.8) | good for u-boot 2011-2014 | clone as git repo
 
-### Build kernel
+## Build kernel
 
 TODO
 
-### Rootfs
+## Rootfs
 
 ODROID Debian rootfs: http://odroid.us/odroid/odroidu2/debian/
 
-#### Install
+## Install
 
-```
-Preparation: 
-(optional) Backup user data
-Root kindle fire
-Install FFF bootloader and TWRP. 
-Have a computer with adb prepared.
-Backup partitions using TWRP or dd or the entire memory block with adb
+### Preparation: 
+- (optional) Backup user data
+- Root kindle fire
+- Install FFF bootloader and TWRP. 
+- Have a computer with adb prepared.
+
+### Backup partitions using TWRP or dd or the entire memory block with adb
+
 TWRP for system, data (easy)
 dd if=/dev/block/mmcblk0pN of=/sdcard/mmcblk0pN.img bs=64K
 adb pull /dev/block/mmcblk0 mmcblk0.img
 /dev/block/mmcblk0: 1 file pulled, 0 s...6 MB/s (7734296576 bytes in 1115.803s)
+
 Unpack zip somewhere.
-wipe external storagesd 
+
+wipe external storage/sd 
+
 Make partition and format adjustments:
+
 Adjustments will be made to partitions 12 to accommodate partitions 13 (for linux itself: ~4-5 GB) and 14 (for linux boot image: ~100 MB).
 For reference:
+```
  (parted) print
  print
  Model: MMC MMC08G (sd/mmc)
@@ -70,9 +76,13 @@ For reference:
  12      2309MB  2400MB    90.5MB  fat16        media       msftres
  14      2400MB  2500MB    100MB                linuxboot
  13      2500MB  7690MB    5190MB  ext4         linux
-Procedure:
+```
+
+### Repartition and Install Procedures:
+
 Reboot to recovery and connect the device to the computer. (Confirm device is connected with: adb devices
 Enter the following commands
+```
 $ adb shell
 # parted /dev/block/mmcblk0
 (parted) resize
@@ -89,9 +99,15 @@ End? [2500MB]? 2400
 (parted) name 14 linuxboot
 (parted) quit
 # mke2fs -T ext4 /dev/block/mmcblk0p13
+```
+
 Transfer rootfs to root of partition 13
+
 Context: using debian 6.1 wheezy because of lower kernel version requirement.
-Enter the following commands to install linux
+
+Enter the following commands to install Linux:
+
+```
 $ adb shell
 # mkdir /mnt
 # mount /dev/block/mmcblk0p13 /mnt 
@@ -104,8 +120,10 @@ Install rc.local to /mnt/etc:
 $ adb push rc.local /mnt/etc
 $ adb shell chmod +x /mnt/etc/rc.local
 $ adb shell umount -r /mnt
-Install linux boot image to partition 14
-Enter fastboot mode (4002 for fastboot; 4000 for stock; 5001  for recovery):
+```
+
+Install Linux boot image to partition 14:
+```
 $ adb shell
 # idme bootmode 4002 
 Once in fastboot mode, enter the following commands:
@@ -119,7 +137,7 @@ $ fastboot reboot
 
 ### Post-Install
 
-### Wifi
+#### Wifi
 
 Install firmware at `lib/firmware`:
 ```
@@ -129,7 +147,7 @@ $ adb push TI-firmwares/ti-connectivity /system/lib/firmware/
 
 Check dmesg to see if the firmware gets loaded properly.
 
-### Touchscreen
+#### Touchscreen
 
 With downstream 3.0.X and 3.4.48 Android kernels, I was able to get touchscreen up and running by adding a udev rule and letting `libinput` handle touch events.
 
