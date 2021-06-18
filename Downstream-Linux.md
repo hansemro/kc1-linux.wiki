@@ -40,16 +40,15 @@ ODROID Debian rootfs: http://odroid.us/odroid/odroidu2/debian/
 
 ### Backup partitions using TWRP or dd or the entire memory block with adb
 
-TWRP for system, data (easy)
+```
 dd if=/dev/block/mmcblk0pN of=/sdcard/mmcblk0pN.img bs=64K
+```
+
+```
 adb pull /dev/block/mmcblk0 mmcblk0.img
-/dev/block/mmcblk0: 1 file pulled, 0 s...6 MB/s (7734296576 bytes in 1115.803s)
+```
 
-Unpack zip somewhere.
-
-wipe external storage/sd 
-
-Make partition and format adjustments:
+### Repartition
 
 Adjustments will be made to partitions 12 to accommodate partitions 13 (for linux itself: ~4-5 GB) and 14 (for linux boot image: ~100 MB).
 For reference:
@@ -78,8 +77,6 @@ For reference:
  13      2500MB  7690MB    5190MB  ext4         linux
 ```
 
-### Repartition and Install Procedures:
-
 Reboot to recovery and connect the device to the computer. (Confirm device is connected with: adb devices
 Enter the following commands
 ```
@@ -100,6 +97,8 @@ End? [2500MB]? 2400
 (parted) quit
 # mke2fs -T ext4 /dev/block/mmcblk0p13
 ```
+
+### Install Procedure:
 
 Transfer rootfs to root of partition 13
 
