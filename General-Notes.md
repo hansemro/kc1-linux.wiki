@@ -54,7 +54,7 @@ End? XX
 $ fastboot boot name_of_boot.img
 ```
 
-## Restore partition table
+## Restore partition table (U-Boot 2014)
 
 ```
 $ fastboot oem format
