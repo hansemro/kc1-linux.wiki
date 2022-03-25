@@ -1,4 +1,5 @@
 ## Enter USB Boot Mode
+References: OMAP4430 Technical Reference Manual (SWPU231AP) pg. 5646+
 
 OMAP Platform has a usbboot mode stage that allows the device to boot into a u-boot image via usb. usbboot can be used to recover from bricks or to test unstable u-boot images without worrying about losing the current u-boot setup.
 
